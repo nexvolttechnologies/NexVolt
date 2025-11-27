@@ -29,7 +29,8 @@
                             primary: '#00f2ff', // Cyan for Web
                             secondary: '#bc13fe', // Purple for Creative
                             office: '#2b579a', // Blue for Office/Excel
-                            success: '#00ff9d'
+                            success: '#00ff9d',
+                            danger: '#ff2a6d'
                         }
                     },
                     fontFamily: {
@@ -40,25 +41,20 @@
                         'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                         'slide-in': 'slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
                         'float': 'float 6s ease-in-out infinite',
+                        'spin-reverse': 'spinReverse 1s linear infinite', // ADDED REVERSE SPIN
                     },
                     keyframes: {
                         slideIn: {
-                            '0%': {
-                                opacity: 0,
-                                transform: 'translateY(20px) scale(0.98)'
-                            },
-                            '100%': {
-                                opacity: 1,
-                                transform: 'translateY(0) scale(1)'
-                            }
+                            '0%': { opacity: 0, transform: 'translateY(20px) scale(0.98)' },
+                            '100%': { opacity: 1, transform: 'translateY(0) scale(1)' }
                         },
                         float: {
-                            '0%, 100%': {
-                                transform: 'translateY(0)'
-                            },
-                            '50%': {
-                                transform: 'translateY(-10px)'
-                            }
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        spinReverse: {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(-360deg)' }
                         }
                     }
                 }
@@ -68,9 +64,7 @@
 
     <style>
         /* Global Reset */
-        
-        html,
-        body {
+        html, body {
             height: 100%;
             width: 100%;
             overflow: hidden;
@@ -78,15 +72,15 @@
             color: #fff;
             -webkit-tap-highlight-color: transparent;
         }
+
         /* Glassmorphism */
-        
         .glass-panel {
             background: rgba(10, 10, 15, 0.85);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
-        
+
         .glass-card {
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -94,7 +88,6 @@
             position: relative;
             overflow: hidden;
         }
-        /* Interactive Card Hover Effect */
         
         .glass-card::before {
             content: '';
@@ -110,69 +103,50 @@
         .glass-card:hover::before {
             left: 100%;
         }
-        
+
         .glass-card:active {
             transform: scale(0.98);
         }
+
         /* Scroll Area */
-        
         .scroll-area {
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: thin;
             scrollbar-color: #333 #050508;
+            height: 100%; /* Ensure full height for layout */
         }
-        
-        .scroll-area::-webkit-scrollbar {
-            width: 4px;
-        }
-        
-        .scroll-area::-webkit-scrollbar-track {
-            background: #050508;
-        }
-        
-        .scroll-area::-webkit-scrollbar-thumb {
-            background: #00f2ff;
-            border-radius: 4px;
-        }
+
+        .scroll-area::-webkit-scrollbar { width: 4px; }
+        .scroll-area::-webkit-scrollbar-track { background: #050508; }
+        .scroll-area::-webkit-scrollbar-thumb { background: #00f2ff; border-radius: 4px; }
+
         /* Neon & Text Effects */
+        .neon-text-cyan { text-shadow: 0 0 15px rgba(0, 242, 255, 0.6); }
+        .neon-text-blue { text-shadow: 0 0 15px rgba(43, 87, 154, 0.8); }
+        .neon-text-red { text-shadow: 0 0 15px rgba(255, 42, 109, 0.8); }
         
-        .neon-text-cyan {
-            text-shadow: 0 0 15px rgba(0, 242, 255, 0.6);
-        }
-        
-        .neon-text-blue {
-            text-shadow: 0 0 15px rgba(43, 87, 154, 0.8);
-        }
-        /* For Excel/Word */
         /* Navigation Active States */
-        
         .nav-item.active {
             background: rgba(255, 255, 255, 0.05);
             border-left: 2px solid #00f2ff;
-            /* Default border color, JS will change this */
         }
         
         .md\:hidden .nav-item.active {
             border-left: none;
             border-top: 2px solid #00f2ff;
         }
-        
+
         .nav-item.active i {
             animation: bounce 0.5s;
         }
-        
+
         @keyframes bounce {
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-5px);
-            }
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
         }
+
         /* Hero Text Transition */
-        
         .hero-text-container {
             transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
         }
@@ -186,8 +160,25 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Game Specific Styles */
+        #game-canvas {
+            cursor: crosshair; /* Aiming cursor */
+            background: #000;
+        }
+        .game-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(5, 5, 8, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 20;
+        }
+
         /* Loader */
-        
         #boot-screen {
             position: fixed;
             inset: 0;
@@ -207,7 +198,6 @@
             position: relative;
             overflow: hidden;
         }
-        
         .loading-bar::after {
             content: '';
             position: absolute;
@@ -218,28 +208,24 @@
             background: #00f2ff;
             animation: load 2s ease-in-out forwards;
         }
-        
+
         @keyframes load {
-            0% {
-                width: 0%;
-            }
-            50% {
-                width: 40%;
-            }
-            100% {
-                width: 100%;
-            }
+            0% { width: 0%; }
+            50% { width: 40%; }
+            100% { width: 100%; }
         }
     </style>
 </head>
 
-<body class="font-body text-gray-200 selection:bg-nex-primary selection:text-black">
+<body class="font-body text-gray-200 selection:bg-nex-primary selection:text-black h-dvh w-full overflow-hidden">
 
     <!-- Boot Sequence -->
     <div id="boot-screen">
         <div class="relative w-16 h-16 mb-4">
+            <!-- Outer Circle: Spins Clockwise -->
             <div class="absolute inset-0 border-t-2 border-nex-primary rounded-full animate-spin"></div>
-            <div class="absolute inset-2 border-r-2 border-nex-secondary rounded-full animate-pulse"></div>
+            <!-- Inner Circle: Spins Counter-Clockwise (FIXED) -->
+            <div class="absolute inset-2 border-r-2 border-nex-secondary rounded-full animate-spin-reverse"></div>
             <i class="fa-solid fa-code absolute inset-0 flex items-center justify-center text-xl text-white"></i>
         </div>
         <h1 class="font-display text-2xl tracking-[0.3em] text-white">NEXVOLT</h1>
@@ -285,6 +271,10 @@
                     <i class="fa-solid fa-microchip group-hover:text-nex-secondary transition-colors"></i>
                     <span class="font-bold tracking-wide">Capabilities</span>
                 </button>
+                <button onclick="router('projects')" id="d-nav-projects" class="nav-item w-full flex items-center gap-4 px-6 py-4 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all text-left group">
+                    <i class="fa-solid fa-diagram-project group-hover:text-nex-danger transition-colors"></i>
+                    <span class="font-bold tracking-wide">Project Archive</span>
+                </button>
                 <button onclick="router('contact')" id="d-nav-contact" class="nav-item w-full flex items-center gap-4 px-6 py-4 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all text-left group">
                     <i class="fa-solid fa-paper-plane group-hover:text-green-400 transition-colors"></i>
                     <span class="font-bold tracking-wide">Direct Uplink</span>
@@ -303,26 +293,14 @@
         <main class="flex-1 relative h-full overflow-hidden flex flex-col">
             <!-- Scroll Container -->
             <div id="scroll-container" class="scroll-area flex-1 p-6 md:p-12 pb-24 md:pb-12">
-
+                
                 <!-- VIEW: HOME (Dynamic) -->
                 <section id="view-home" class="view-section max-w-6xl mx-auto min-h-full flex flex-col justify-center">
-
-                    <!-- Dynamic Hero Content -->
-                    <div id="hero-content" class="hero-text-container">
-                        <!-- Content injected via JS -->
-                    </div>
-
-                    <!-- Static Action Buttons -->
+                    <div id="hero-content" class="hero-text-container"></div>
                     <div class="flex flex-col sm:flex-row gap-4 mt-10">
-                        <button onclick="router('services')" class="px-8 py-4 bg-white text-black font-display font-bold uppercase tracking-wider rounded hover:bg-gray-200 transition-colors flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]">
-                            View All Services
-                        </button>
-                        <button onclick="router('contact')" class="px-8 py-4 border border-white/20 text-white font-display font-bold uppercase tracking-wider rounded hover:bg-white/10 transition-colors flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-bolt"></i> Hire Us
-                        </button>
+                        <button onclick="router('services')" class="px-8 py-4 bg-white text-black font-display font-bold uppercase tracking-wider rounded hover:bg-gray-200 transition-colors flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]">View All Services</button>
+                        <button onclick="router('contact')" class="px-8 py-4 border border-white/20 text-white font-display font-bold uppercase tracking-wider rounded hover:bg-white/10 transition-colors flex items-center justify-center gap-2"><i class="fa-solid fa-bolt"></i> Hire Us</button>
                     </div>
-
-                    <!-- Trust Indicators -->
                     <div class="mt-20 border-t border-white/5 pt-8">
                         <p class="text-xs text-gray-500 uppercase tracking-widest mb-6">Powering Your Business With</p>
                         <div class="flex flex-wrap gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
@@ -335,319 +313,61 @@
                     </div>
                 </section>
 
-                <!-- VIEW: SERVICES / CAPABILITIES -->
+                <!-- VIEW: SERVICES -->
                 <section id="view-services" class="view-section hidden max-w-7xl mx-auto pt-4 animate-slide-in">
                     <div class="mb-12">
                         <h2 class="text-4xl md:text-6xl font-display font-bold mb-4 text-white">Full Spectrum <span class="text-transparent bg-clip-text bg-gradient-to-r from-nex-primary to-nex-secondary">Capabilities</span></h2>
-                        <p class="text-gray-400 max-w-2xl text-lg">From complex code architectures to essential business documentation. We handle the digital heavy lifting so you don't have to.</p>
+                        <p class="text-gray-400 max-w-2xl text-lg">From complex code architectures to essential business documentation.</p>
                     </div>
-
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-
-                        <!-- Column 1: Development -->
                         <div>
                             <div class="flex items-center gap-3 mb-6">
                                 <div class="w-10 h-10 rounded-full bg-nex-primary/20 flex items-center justify-center text-nex-primary"><i class="fa-solid fa-code"></i></div>
                                 <h3 class="text-2xl font-display font-bold text-white">Web Development</h3>
                             </div>
-
                             <div class="space-y-4">
                                 <div class="glass-card p-6 rounded-xl hover:border-nex-primary/60 group cursor-default">
                                     <h4 class="text-lg font-bold text-white group-hover:text-nex-primary transition-colors mb-2">High-Performance Websites</h4>
-                                    <p class="text-sm text-gray-400">Custom coded, ultra-fast websites built on React. No templates, just pure performance.</p>
+                                    <p class="text-sm text-gray-400">Custom coded, ultra-fast websites built on React.</p>
                                 </div>
                                 <div class="glass-card p-6 rounded-xl hover:border-nex-primary/60 group cursor-default">
                                     <h4 class="text-lg font-bold text-white group-hover:text-nex-primary transition-colors mb-2">Web Applications (PWA)</h4>
-                                    <p class="text-sm text-gray-400">App-like experiences that work offline and install on devices. Like the one you are using right now.</p>
+                                    <p class="text-sm text-gray-400">App-like experiences that work offline and install on devices.</p>
                                 </div>
                                 <div class="glass-card p-6 rounded-xl hover:border-nex-primary/60 group cursor-default">
                                     <h4 class="text-lg font-bold text-white group-hover:text-nex-primary transition-colors mb-2">3D & Interactive</h4>
-                                    <p class="text-sm text-gray-400">WebGL experiences that captivate users. 3D product configurations and immersive storytelling.</p>
+                                    <p class="text-sm text-gray-400">WebGL experiences and immersive storytelling.</p>
                                 </div>
                             </div>
                         </div>
-
-                        <!-- Column 2: Office & Business -->
                         <div>
                             <div class="flex items-center gap-3 mb-6">
                                 <div class="w-10 h-10 rounded-full bg-nex-office/20 flex items-center justify-center text-blue-400"><i class="fa-solid fa-briefcase"></i></div>
                                 <h3 class="text-2xl font-display font-bold text-white">Office Automation</h3>
                             </div>
-
                             <div class="space-y-4">
                                 <div class="glass-card p-6 rounded-xl hover:border-blue-500/60 group cursor-default">
                                     <h4 class="text-lg font-bold text-white group-hover:text-blue-400 transition-colors mb-2"><i class="fa-solid fa-file-excel mr-2"></i> MS Excel Mastery</h4>
-                                    <p class="text-sm text-gray-400">Complex formulas, VBA macros, data analysis, dashboard creation, and automated reporting systems.</p>
+                                    <p class="text-sm text-gray-400">Complex formulas, VBA macros, data analysis.</p>
                                 </div>
                                 <div class="glass-card p-6 rounded-xl hover:border-orange-500/60 group cursor-default">
                                     <h4 class="text-lg font-bold text-white group-hover:text-orange-500 transition-colors mb-2"><i class="fa-solid fa-file-powerpoint mr-2"></i> PowerPoint Design</h4>
-                                    <p class="text-sm text-gray-400">Professional pitch decks, animated presentations, and corporate templates that win clients.</p>
+                                    <p class="text-sm text-gray-400">Professional pitch decks and corporate templates.</p>
                                 </div>
                                 <div class="glass-card p-6 rounded-xl hover:border-blue-600/60 group cursor-default">
                                     <h4 class="text-lg font-bold text-white group-hover:text-blue-600 transition-colors mb-2"><i class="fa-solid fa-file-word mr-2"></i> Word & Documentation</h4>
-                                    <p class="text-sm text-gray-400">Professional formatting, report generation, fillable forms, and typing services.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </section>
-
-                <!-- VIEW: CONTACT -->
-                <section id="view-contact" class="view-section hidden max-w-4xl mx-auto pt-4 animate-slide-in h-full flex items-center justify-center">
-                    <div class="w-full">
-                        <div class="text-center mb-10">
-                            <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-4">Initialize <span class="text-nex-primary">Connection</span></h2>
-                            <p class="text-gray-400">Direct neural uplink established. No forms. No waiting.</p>
-                        </div>
-
-                        <div class="glass-panel p-10 md:p-16 rounded-3xl border border-nex-primary/20 relative overflow-hidden group">
-                            <!-- Animated Background Glow -->
-                            <div class="absolute inset-0 bg-gradient-to-r from-nex-primary/10 to-nex-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-
-                            <div class="relative z-10 flex flex-col items-center">
-                                <div class="w-20 h-20 bg-black/50 rounded-full flex items-center justify-center border border-nex-primary/50 mb-6 shadow-[0_0_30px_rgba(0,242,255,0.3)] animate-float">
-                                    <i class="fa-solid fa-envelope text-3xl text-white"></i>
-                                </div>
-
-                                <h3 class="text-xl font-body font-bold text-gray-300 uppercase tracking-widest mb-2">Official Channel</h3>
-
-                                <!-- Email Display -->
-                                <div class="bg-black/40 border border-white/10 rounded-xl px-6 py-4 mb-8 w-full max-w-md flex items-center justify-between gap-4">
-                                    <span id="email-text" class="text-nex-primary font-mono text-sm md:text-lg truncate">nexvolttechnologies@gmail.com</span>
-                                    <button onclick="copyEmail()" class="text-gray-400 hover:text-white transition-colors" title="Copy to Clipboard">
-                                        <i class="fa-regular fa-copy"></i>
-                                    </button>
-                                </div>
-
-                                <div class="flex flex-col md:flex-row gap-4 w-full max-w-md">
-                                    <a href="mailto:nexvolttechnologies@gmail.com" class="flex-1 py-4 bg-nex-primary text-black font-display font-bold uppercase tracking-widest rounded text-center hover:bg-white transition-all shadow-[0_0_20px_rgba(0,242,255,0.4)]">
-                                        <i class="fa-solid fa-paper-plane mr-2"></i> Open Mail App
-                                    </a>
-                                </div>
-
-                                <div class="mt-8 flex gap-6 text-gray-500">
-                                    <a href="https://www.instagram.com/nexvolt_technologies?igsh=cTIxZWNqNmR3empp" target="_blank" class="hover:text-nex-primary transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
-                                    <a href="https://github.com/nexvolttechnologies" class="hover:text-nex-primary transition-colors"><i class="fa-brands fa-github text-xl"></i></a>
+                                    <p class="text-sm text-gray-400">Professional formatting and report generation.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </section>
 
-            </div>
-        </main>
-
-        <!-- Mobile Bottom Navigation -->
-        <nav class="md:hidden fixed bottom-0 left-0 w-full h-16 glass-panel border-t border-white/10 z-50 flex items-center justify-around px-2">
-            <button onclick="router('home')" id="m-nav-home" class="nav-item active flex flex-col items-center justify-center w-16 h-12 rounded-lg transition-all text-gray-400">
-                <i class="fa-solid fa-house text-lg mb-1"></i>
-                <span class="text-[0.6rem] uppercase font-bold">Home</span>
-            </button>
-            <button onclick="router('services')" id="m-nav-services" class="nav-item flex flex-col items-center justify-center w-16 h-12 rounded-lg transition-all text-gray-400">
-                <i class="fa-solid fa-layer-group text-lg mb-1"></i>
-                <span class="text-[0.6rem] uppercase font-bold">Services</span>
-            </button>
-            <button onclick="router('contact')" id="m-nav-contact" class="nav-item flex flex-col items-center justify-center w-16 h-12 rounded-lg transition-all text-gray-400">
-                <i class="fa-solid fa-paper-plane text-lg mb-1"></i>
-                <span class="text-[0.6rem] uppercase font-bold">Connect</span>
-            </button>
-        </nav>
-
-    </div>
-
-    <!-- Notification Toast -->
-    <div id="toast" class="fixed top-6 left-1/2 transform -translate-x-1/2 bg-nex-surface border border-nex-success text-white px-6 py-3 rounded-lg shadow-[0_0_20px_rgba(0,255,157,0.2)] z-[100] hidden flex items-center gap-3">
-        <i class="fa-solid fa-check-circle text-nex-success"></i>
-        <span class="font-bold text-sm tracking-wide">Address Copied to Clipboard</span>
-    </div>
-
-    <script>
-        // --- 1. Boot Sequence ---
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                const boot = document.getElementById('boot-screen');
-                const app = document.getElementById('app-container');
-                boot.style.opacity = '0';
-                setTimeout(() => {
-                    boot.style.display = 'none';
-                    app.style.opacity = '1';
-                    startHeroRotation(); // Start dynamic text
-                }, 500);
-            }, 2000);
-        });
-
-        // --- 2. Dynamic Home Page Logic (The "Challenge") ---
-        const heroSlides = [{
-            title: "WEB <br> ARCHITECTS",
-            subtitle: "High-performance websites & applications built for the future.",
-            accent: "text-transparent bg-clip-text bg-gradient-to-r from-nex-primary to-nex-secondary",
-            glow: "neon-text-cyan",
-            badge: "Web Development"
-        }, {
-            title: "OFFICE <br> MASTERY",
-            subtitle: "Advanced Excel, PowerPoint & Word automation to power your business.",
-            accent: "text-blue-400",
-            glow: "neon-text-blue",
-            badge: "Business Intelligence"
-        }, {
-            title: "DIGITAL <br> FUSION",
-            subtitle: "Combining code and data to create unstoppable workflows.",
-            accent: "text-purple-400",
-            glow: "neon-text-cyan",
-            badge: "Full Service"
-        }];
-
-        let currentSlide = 0;
-        const heroContainer = document.getElementById('hero-content');
-
-        function renderHero(slideIndex) {
-            const slide = heroSlides[slideIndex];
-
-            heroContainer.classList.add('fade-out'); // Start exit animation
-
-            setTimeout(() => {
-                // Update HTML
-                heroContainer.innerHTML = `
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 w-fit mb-6">
-                        <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-                        <span class="text-white/80 text-xs font-bold tracking-widest uppercase">${slide.badge}</span>
-                    </div>
-                    <h1 class="text-5xl md:text-8xl font-display font-black text-white leading-[0.9] mb-6 ${slide.glow}">
-                        ${slide.title.replace('<br>', '<span class="' + slide.accent + ' block">')}</span>
-                    </h1>
-                    <p class="text-lg md:text-xl text-gray-400 max-w-2xl leading-relaxed">
-                        ${slide.subtitle}
-                    </p>
-                `;
-
-                heroContainer.classList.remove('fade-out'); // Start enter animation
-                heroContainer.classList.add('fade-in');
-            }, 500); // Wait for fade out
-        }
-
-        function startHeroRotation() {
-            renderHero(0); // Initial Render
-            setInterval(() => {
-                currentSlide = (currentSlide + 1) % heroSlides.length;
-                renderHero(currentSlide);
-            }, 5000); // Change every 5 seconds
-        }
-
-        // --- 3. SPA Router Logic ---
-        function router(viewName) {
-            document.querySelectorAll('.view-section').forEach(el => {
-                el.classList.add('hidden');
-                el.classList.remove('animate-slide-in');
-            });
-
-            const target = document.getElementById(`view-${viewName}`);
-            target.classList.remove('hidden');
-            target.classList.add('animate-slide-in');
-
-            // Update Nav Styles
-            updateNavStyles(viewName);
-
-            document.getElementById('scroll-container').scrollTop = 0;
-        }
-
-        function updateNavStyles(activeView) {
-            // Colors per section for extra flair
-            let activeColor = '#00f2ff'; // Default Cyan
-            if (activeView === 'services') activeColor = '#bc13fe'; // Purple
-            if (activeView === 'contact') activeColor = '#00ff9d'; // Green
-
-            document.querySelectorAll('.nav-item').forEach(el => {
-                el.classList.remove('active');
-                el.style.borderLeft = 'none';
-                el.style.borderTop = 'none';
-            });
-
-            const dNav = document.getElementById(`d-nav-${activeView}`);
-            const mNav = document.getElementById(`m-nav-${activeView}`);
-
-            if (dNav) {
-                dNav.classList.add('active');
-                dNav.style.borderLeft = `2px solid ${activeColor}`;
-            }
-            if (mNav) {
-                mNav.classList.add('active');
-                mNav.style.borderTop = `2px solid ${activeColor}`;
-            }
-        }
-
-        // --- 4. Copy Email Logic ---
-        function copyEmail() {
-            const email = "nexvolttechnologies@gmail.com";
-            navigator.clipboard.writeText(email).then(() => {
-                const toast = document.getElementById('toast');
-                toast.classList.remove('hidden');
-                toast.classList.add('animate-slide-in');
-                setTimeout(() => {
-                    toast.classList.add('hidden');
-                }, 3000);
-            });
-        }
-
-        // --- 5. Background Particle System ---
-        const canvas = document.getElementById('bg-canvas');
-        const ctx = canvas.getContext('2d');
-        let width, height, particles = [];
-        const particleCount = window.innerWidth < 768 ? 30 : 50;
-
-        function initCanvas() {
-            width = window.innerWidth;
-            height = window.innerHeight;
-            canvas.width = width;
-            canvas.height = height;
-            particles = [];
-            for (let i = 0; i < particleCount; i++) {
-                particles.push({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    vx: (Math.random() - 0.5) * 0.3,
-                    vy: (Math.random() - 0.5) * 0.3,
-                    size: Math.random() * 2,
-                    color: Math.random() > 0.5 ? '#00f2ff' : '#2b579a' // Cyan or Office Blue
-                });
-            }
-        }
-
-        function animate() {
-            ctx.clearRect(0, 0, width, height);
-            particles.forEach((p, i) => {
-                p.x += p.vx;
-                p.y += p.vy;
-                if (p.x < 0 || p.x > width) p.vx *= -1;
-                if (p.y < 0 || p.y > height) p.vy *= -1;
-
-                ctx.globalAlpha = 0.4;
-                ctx.fillStyle = p.color;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fill();
-
-                for (let j = i; j < particles.length; j++) {
-                    const p2 = particles[j];
-                    const dist = Math.sqrt((p.x - p2.x) ** 2 + (p.y - p2.y) ** 2);
-                    if (dist < 120) {
-                        ctx.strokeStyle = p.color;
-                        ctx.globalAlpha = 1 - (dist / 120);
-                        ctx.lineWidth = 0.5;
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(p2.x, p2.y);
-                        ctx.stroke();
-                    }
-                }
-            });
-            requestAnimationFrame(animate);
-        }
-
-        window.addEventListener('resize', initCanvas);
-        initCanvas();
-        animate();
-    </script>
-</body>
-
-</html>
+                <!-- VIEW: PROJECTS (UPGRADED) -->
+                <section id="view-projects" class="view-section hidden w-full h-full flex flex-col pt-2 animate-slide-in">
+                    
+                    <!-- Top Warning / Coming Soon Interface -->
+                    <div class="flex-shrink-0 mb-4 px-2 text-center relative">
+                        <div class="glass-panel p-6 rounded-xl border border-nex-primary/30 bg-nex-primary/5 relative overflow-hidden">
+                            <!-- Scanning Line -->
+                            <div class="absolute top-0 left-0 w-full h-1 bg-nex-primary/50 animate-pulse
