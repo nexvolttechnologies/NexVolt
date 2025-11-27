@@ -363,11 +363,498 @@
                     </div>
                 </section>
 
-                <!-- VIEW: PROJECTS (UPGRADED) -->
+               <!-- VIEW: PROJECTS (UPGRADED) -->
                 <section id="view-projects" class="view-section hidden w-full h-full flex flex-col pt-2 animate-slide-in">
                     
                     <!-- Top Warning / Coming Soon Interface -->
                     <div class="flex-shrink-0 mb-4 px-2 text-center relative">
                         <div class="glass-panel p-6 rounded-xl border border-nex-primary/30 bg-nex-primary/5 relative overflow-hidden">
                             <!-- Scanning Line -->
-                            <div class="absolute top-0 left-0 w-full h-1 bg-nex-primary/50 animate-pulse
+                            <div class="absolute top-0 left-0 w-full h-1 bg-nex-primary/50 animate-pulse"></div>
+                            
+                            <h2 class="text-3xl md:text-5xl font-display font-bold text-white neon-text-cyan tracking-widest mb-2">PROJECTS COMING SOON</h2>
+                            <div class="flex items-center justify-center gap-3 text-nex-primary/80 font-mono text-xs md:text-sm">
+                                <i class="fa-solid fa-lock"></i>
+                                <span>ACCESS DENIED</span>
+                                <span class="mx-2">//</span>
+                                <span>DECRYPTING SECURE FILES...</span>
+                            </div>
+                        </div>
+                        <div class="text-[0.6rem] text-gray-500 mt-2 tracking-[0.2em]">WHILE YOU WAIT: ENGAGE DEFENSE PROTOCOLS</div>
+                    </div>
+
+                    <!-- GAME CONTAINER (Fills remaining height) -->
+                    <div class="flex-1 relative glass-card rounded-xl border border-white/10 overflow-hidden w-full min-h-0">
+                        
+                        <!-- Game Overlay -->
+                        <div id="game-ui" class="game-overlay">
+                            <div class="text-center p-6">
+                                <i class="fa-solid fa-jet-fighter-up text-5xl text-nex-primary mb-4 animate-float"></i>
+                                <h2 id="game-title" class="text-4xl md:text-5xl font-display font-bold text-white mb-2 neon-text-cyan">CYBER STRIKE</h2>
+                                <p id="game-desc" class="text-gray-300 mb-6 max-w-sm mx-auto text-sm leading-relaxed">
+                                    The firewall is closing in.<br>
+                                    <span class="text-nex-primary font-bold">CLICK/TAP</span> to shoot barriers.<br>
+                                    <span class="text-green-400 font-bold">COLLECT</span> blue shields for immunity.
+                                </p>
+                                
+                                <div id="game-stats" class="hidden mb-6">
+                                    <div class="text-6xl font-display font-bold text-white mb-2" id="final-score">0</div>
+                                    <div class="text-xs text-nex-danger uppercase tracking-widest">System Overload</div>
+                                </div>
+
+                                <button onclick="startGame()" class="px-10 py-4 bg-gradient-to-r from-nex-primary to-blue-600 text-white font-display font-bold uppercase tracking-widest rounded hover:scale-105 transition-transform shadow-[0_0_30px_rgba(0,242,255,0.4)]">
+                                    Engage System
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- HUD -->
+                        <div id="game-hud" class="absolute top-4 left-4 right-4 flex justify-between z-10 pointer-events-none hidden">
+                            <div class="text-white font-display font-bold text-xl bg-black/50 px-4 py-2 rounded border border-nex-primary/30 neon-text-cyan">SCORE: <span id="score-display">0</span></div>
+                            <div id="shield-status" class="hidden text-white font-display font-bold text-xl bg-blue-500/20 px-4 py-2 rounded border border-blue-400 text-blue-300">SHIELD ACTIVE</div>
+                        </div>
+
+                        <canvas id="game-canvas" class="w-full h-full"></canvas>
+                    </div>
+                </section>
+
+                <!-- VIEW: CONTACT -->
+                <section id="view-contact" class="view-section hidden max-w-4xl mx-auto pt-4 animate-slide-in h-full flex items-center justify-center">
+                    <div class="w-full">
+                        <div class="text-center mb-10">
+                            <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-4">Initialize <span class="text-nex-primary">Connection</span></h2>
+                            <p class="text-gray-400">Direct neural uplink established. No forms. No waiting.</p>
+                        </div>
+
+                        <div class="glass-panel p-10 md:p-16 rounded-3xl border border-nex-primary/20 relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-gradient-to-r from-nex-primary/10 to-nex-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                            <div class="relative z-10 flex flex-col items-center">
+                                <div class="w-20 h-20 bg-black/50 rounded-full flex items-center justify-center border border-nex-primary/50 mb-6 shadow-[0_0_30px_rgba(0,242,255,0.3)] animate-float"><i class="fa-solid fa-envelope text-3xl text-white"></i></div>
+                                <h3 class="text-xl font-body font-bold text-gray-300 uppercase tracking-widest mb-2">Official Channel</h3>
+                                <div class="bg-black/40 border border-white/10 rounded-xl px-6 py-4 mb-8 w-full max-w-md flex items-center justify-between gap-4">
+                                    <span id="email-text" class="text-nex-primary font-mono text-sm md:text-lg truncate">nexvolttechnologies@gmail.com</span>
+                                    <button onclick="copyEmail()" class="text-gray-400 hover:text-white transition-colors" title="Copy to Clipboard"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                                <div class="flex flex-col md:flex-row gap-4 w-full max-w-md">
+                                    <a href="mailto:nexvolttechnologies@gmail.com" class="flex-1 py-4 bg-nex-primary text-black font-display font-bold uppercase tracking-widest rounded text-center hover:bg-white transition-all shadow-[0_0_20px_rgba(0,242,255,0.4)]"><i class="fa-solid fa-paper-plane mr-2"></i> Open Mail App</a>
+                                </div>
+                                <div class="mt-8 flex gap-6 text-gray-500">
+                                    <a href="https://www.instagram.com/nexvolt_technologies?igsh=cTIxZWNqNmR3empp" target="_blank" class="hover:text-nex-primary transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+                                    <a href="#" class="hover:text-nex-primary transition-colors"><i class="fa-brands fa-github text-xl"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav class="md:hidden fixed bottom-0 left-0 w-full h-16 glass-panel border-t border-white/10 z-50 flex items-center justify-around px-2">
+            <button onclick="router('home')" id="m-nav-home" class="nav-item active flex flex-col items-center justify-center w-16 h-12 rounded-lg transition-all text-gray-400">
+                <i class="fa-solid fa-house text-lg mb-1"></i>
+                <span class="text-[0.6rem] uppercase font-bold">Home</span>
+            </button>
+            <button onclick="router('services')" id="m-nav-services" class="nav-item flex flex-col items-center justify-center w-16 h-12 rounded-lg transition-all text-gray-400">
+                <i class="fa-solid fa-microchip text-lg mb-1"></i>
+                <span class="text-[0.6rem] uppercase font-bold">Services</span>
+            </button>
+            <button onclick="router('projects')" id="m-nav-projects" class="nav-item flex flex-col items-center justify-center w-16 h-12 rounded-lg transition-all text-gray-400">
+                <i class="fa-solid fa-diagram-project text-lg mb-1"></i>
+                <span class="text-[0.6rem] uppercase font-bold">Projects</span>
+            </button>
+            <button onclick="router('contact')" id="m-nav-contact" class="nav-item flex flex-col items-center justify-center w-16 h-12 rounded-lg transition-all text-gray-400">
+                <i class="fa-solid fa-paper-plane text-lg mb-1"></i>
+                <span class="text-[0.6rem] uppercase font-bold">Connect</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed top-6 left-1/2 transform -translate-x-1/2 bg-nex-surface border border-nex-success text-white px-6 py-3 rounded-lg shadow-[0_0_20px_rgba(0,255,157,0.2)] z-[100] hidden flex items-center gap-3">
+        <i class="fa-solid fa-check-circle text-nex-success"></i>
+        <span class="font-bold text-sm tracking-wide">Address Copied to Clipboard</span>
+    </div>
+
+    <script>
+        // --- 1. Boot Sequence ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const boot = document.getElementById('boot-screen');
+                const app = document.getElementById('app-container');
+                boot.style.opacity = '0';
+                setTimeout(() => {
+                    boot.style.display = 'none';
+                    app.style.opacity = '1';
+                    startHeroRotation();
+                }, 500);
+            }, 2000);
+        });
+
+        // --- 2. Dynamic Home Page Logic ---
+        const heroSlides = [
+            { title: "WEB <br> ARCHITECTS", subtitle: "High-performance websites & applications built for the future.", accent: "text-transparent bg-clip-text bg-gradient-to-r from-nex-primary to-nex-secondary", glow: "neon-text-cyan", badge: "Web Development" },
+            { title: "OFFICE <br> MASTERY", subtitle: "Advanced Excel, PowerPoint & Word automation to power your business.", accent: "text-blue-400", glow: "neon-text-blue", badge: "Business Intelligence" },
+            { title: "DIGITAL <br> FUSION", subtitle: "Combining code and data to create unstoppable workflows.", accent: "text-purple-400", glow: "neon-text-cyan", badge: "Full Service" }
+        ];
+
+        let currentSlide = 0;
+        const heroContainer = document.getElementById('hero-content');
+
+        function renderHero(slideIndex) {
+            const slide = heroSlides[slideIndex];
+            heroContainer.classList.add('fade-out');
+            setTimeout(() => {
+                heroContainer.innerHTML = `
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 w-fit mb-6">
+                        <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                        <span class="text-white/80 text-xs font-bold tracking-widest uppercase">${slide.badge}</span>
+                    </div>
+                    <h1 class="text-5xl md:text-8xl font-display font-black text-white leading-[0.9] mb-6 ${slide.glow}">
+                        ${slide.title.replace('<br>', '<span class="' + slide.accent + ' block">')}</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-400 max-w-2xl leading-relaxed">${slide.subtitle}</p>
+                `;
+                heroContainer.classList.remove('fade-out');
+                heroContainer.classList.add('fade-in');
+            }, 500);
+        }
+
+        function startHeroRotation() {
+            renderHero(0);
+            setInterval(() => {
+                currentSlide = (currentSlide + 1) % heroSlides.length;
+                renderHero(currentSlide);
+            }, 5000);
+        }
+
+        // --- 3. SPA Router ---
+        function router(viewName) {
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('animate-slide-in');
+            });
+            const target = document.getElementById(`view-${viewName}`);
+            target.classList.remove('hidden');
+            target.classList.add('animate-slide-in');
+            
+            if (viewName === 'projects') initGameResize();
+            else stopGameLoop();
+
+            updateNavStyles(viewName);
+            document.getElementById('scroll-container').scrollTop = 0;
+        }
+
+        function updateNavStyles(activeView) {
+            let activeColor = '#00f2ff';
+            if(activeView === 'services') activeColor = '#bc13fe';
+            if(activeView === 'projects') activeColor = '#ff2a6d';
+            if(activeView === 'contact') activeColor = '#00ff9d';
+
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.remove('active');
+                el.style.borderLeft = 'none';
+                el.style.borderTop = 'none';
+            });
+            const dNav = document.getElementById(`d-nav-${activeView}`);
+            const mNav = document.getElementById(`m-nav-${activeView}`);
+            if(dNav) { dNav.classList.add('active'); dNav.style.borderLeft = `2px solid ${activeColor}`; }
+            if(mNav) { mNav.classList.add('active'); mNav.style.borderTop = `2px solid ${activeColor}`; }
+        }
+
+        function copyEmail() {
+            navigator.clipboard.writeText("nexvolttechnologies@gmail.com").then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('hidden');
+                toast.classList.add('animate-slide-in');
+                setTimeout(() => toast.classList.add('hidden'), 3000);
+            });
+        }
+
+        // --- 4. Background Canvas ---
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let width, height, particles = [];
+        const particleCount = window.innerWidth < 768 ? 30 : 50; 
+
+        function initCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            bgCanvas.width = width;
+            bgCanvas.height = height;
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width, y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+                    size: Math.random() * 2, color: Math.random() > 0.5 ? '#00f2ff' : '#2b579a'
+                });
+            }
+        }
+        function animateBg() {
+            bgCtx.clearRect(0, 0, width, height);
+            particles.forEach((p, i) => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > width) p.vx *= -1;
+                if (p.y < 0 || p.y > height) p.vy *= -1;
+                bgCtx.globalAlpha = 0.4; bgCtx.fillStyle = p.color; bgCtx.beginPath();
+                bgCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); bgCtx.fill();
+                for (let j = i; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.sqrt((p.x - p2.x)**2 + (p.y - p2.y)**2);
+                    if (dist < 120) {
+                        bgCtx.strokeStyle = p.color; bgCtx.globalAlpha = 1 - (dist / 120); bgCtx.lineWidth = 0.5;
+                        bgCtx.beginPath(); bgCtx.moveTo(p.x, p.y); bgCtx.lineTo(p2.x, p2.y); bgCtx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animateBg);
+        }
+        window.addEventListener('resize', initCanvas);
+        initCanvas(); animateBg();
+
+        // --- 5. ADVANCED GAME: CYBER STRIKE ---
+        const gCanvas = document.getElementById('game-canvas');
+        const gCtx = gCanvas.getContext('2d');
+        let gWidth, gHeight;
+        let gameActive = false;
+        let score = 0;
+        let speed = 4; // Initial speed reduced (easier)
+        let animationId;
+        
+        // Game State
+        let player = { x: 0, y: 0, targetX: 0, w: 40, h: 40, color: '#00f2ff', shield: false, shieldTimer: 0 };
+        let obstacles = []; // walls
+        let powerups = []; // shields
+        let projectiles = [];
+        let particlesGame = [];
+        
+        function initGameResize() {
+            const container = gCanvas.parentElement;
+            if (container) {
+                gCanvas.width = container.clientWidth;
+                gCanvas.height = container.clientHeight;
+                gWidth = gCanvas.width;
+                gHeight = gCanvas.height;
+                player.y = gHeight - 100;
+                player.x = gWidth / 2;
+                player.targetX = gWidth / 2;
+            }
+        }
+
+        window.addEventListener('resize', () => { if(!document.getElementById('view-projects').classList.contains('hidden')) initGameResize(); });
+
+        // Inputs
+        function handleInput(clientX) {
+            if(!gameActive) return;
+            const rect = gCanvas.getBoundingClientRect();
+            let relativeX = clientX - rect.left;
+            player.targetX = Math.max(player.w/2, Math.min(gWidth - player.w/2, relativeX));
+        }
+
+        function shoot() {
+            if(!gameActive) return;
+            projectiles.push({ x: player.x, y: player.y - 20, speed: 15, active: true });
+        }
+
+        gCanvas.addEventListener('mousemove', (e) => handleInput(e.clientX));
+        gCanvas.addEventListener('touchmove', (e) => { e.preventDefault(); handleInput(e.touches[0].clientX); }, {passive: false});
+        gCanvas.addEventListener('mousedown', shoot);
+        gCanvas.addEventListener('touchstart', (e) => { e.preventDefault(); shoot(); });
+
+        function startGame() {
+            document.getElementById('game-ui').style.display = 'none';
+            document.getElementById('game-hud').classList.remove('hidden');
+            initGameResize();
+            gameActive = true;
+            score = 0;
+            speed = 3; // Slower start speed (was 4)
+            obstacles = [];
+            powerups = [];
+            projectiles = [];
+            particlesGame = [];
+            player.shield = false;
+            document.getElementById('score-display').innerText = score;
+            document.getElementById('shield-status').classList.add('hidden');
+            animateGame();
+        }
+
+        function createExplosion(x, y, color, count=10) {
+            for(let i=0; i<count; i++) {
+                particlesGame.push({ x: x, y: y, vx: (Math.random()-0.5)*15, vy: (Math.random()-0.5)*15, life: 1.0, color: color });
+            }
+        }
+
+        function gameOver() {
+            gameActive = false;
+            cancelAnimationFrame(animationId);
+            document.getElementById('game-ui').style.display = 'flex';
+            document.getElementById('game-hud').classList.add('hidden');
+            document.getElementById('game-title').innerText = "SYSTEM FAILURE";
+            document.getElementById('game-title').classList.replace('neon-text-cyan', 'text-nex-danger');
+            document.getElementById('game-desc').innerHTML = "The firewall breached your connection.<br>Upgrade your skills and retry.";
+            document.getElementById('game-stats').classList.remove('hidden');
+            document.getElementById('final-score').innerText = score;
+            document.querySelector('#game-ui button').innerText = "REBOOT SYSTEM";
+        }
+
+        function stopGameLoop() { gameActive = false; cancelAnimationFrame(animationId); }
+
+        function drawSkyline(offset) {
+            // Horizon Line
+            let horizonY = gHeight * 0.4;
+            
+            // Cyber Sun
+            gCtx.shadowBlur = 40;
+            gCtx.shadowColor = '#bc13fe';
+            gCtx.fillStyle = '#bc13fe';
+            gCtx.beginPath();
+            gCtx.arc(gWidth/2, horizonY - 40, 60, 0, Math.PI*2);
+            gCtx.fill();
+            gCtx.shadowBlur = 0;
+            
+            // Grid Floor (Pseudo 3D)
+            gCtx.fillStyle = '#050508';
+            gCtx.fillRect(0, horizonY, gWidth, gHeight); // Cover sun bottom
+            
+            gCtx.strokeStyle = 'rgba(0, 242, 255, 0.3)';
+            gCtx.lineWidth = 1;
+            gCtx.beginPath();
+            
+            // Vertical Perspective Lines
+            for(let i=-20; i<=20; i++) {
+                let xTop = gWidth/2 + i * 10;
+                let xBottom = gWidth/2 + i * 200;
+                gCtx.moveTo(xTop, horizonY);
+                gCtx.lineTo(xBottom, gHeight);
+            }
+            // Horizontal Moving Lines
+            let moveY = (Date.now() / 5) % 50;
+            for(let i=0; i<20; i++) {
+                let y = horizonY + (i*i*1.5) + moveY; // Exponential gap for perspective
+                if(y > gHeight) y -= gHeight; // Loop logic rough approx
+                // Simple horizontal bars for speed feel
+                gCtx.moveTo(0, horizonY + (i * 20) + (moveY/2));
+                gCtx.lineTo(gWidth, horizonY + (i * 20) + (moveY/2));
+            }
+            gCtx.stroke();
+        }
+
+        function animateGame() {
+            if(!gameActive) return;
+
+            // 1. Clear
+            gCtx.fillStyle = '#111';
+            gCtx.fillRect(0, 0, gWidth, gHeight);
+
+            // 2. Background
+            drawSkyline();
+
+            // 3. Player
+            player.x += (player.targetX - player.x) * 0.2;
+            
+            gCtx.save();
+            gCtx.translate(player.x, player.y);
+            // Shield glow
+            if(player.shield) {
+                gCtx.shadowBlur = 30; gCtx.shadowColor = '#0066ff'; gCtx.strokeStyle = '#0066ff';
+                gCtx.beginPath(); gCtx.arc(0, 0, 40, 0, Math.PI*2); gCtx.stroke();
+                player.shieldTimer--;
+                if(player.shieldTimer <= 0) {
+                    player.shield = false;
+                    document.getElementById('shield-status').classList.add('hidden');
+                }
+            }
+            // Ship
+            gCtx.shadowBlur = 20; gCtx.shadowColor = player.color; gCtx.fillStyle = player.color;
+            gCtx.beginPath(); gCtx.moveTo(0, -20); gCtx.lineTo(-20, 20); gCtx.lineTo(0, 10); gCtx.lineTo(20, 20); gCtx.fill();
+            gCtx.restore();
+
+            // 4. Projectiles
+            projectiles.forEach(p => {
+                p.y -= p.speed;
+                gCtx.fillStyle = '#ffcc00'; gCtx.shadowBlur = 10; gCtx.shadowColor = '#ffcc00';
+                gCtx.fillRect(p.x - 2, p.y, 4, 15); gCtx.shadowBlur = 0;
+                if(p.y < 0) p.active = false;
+            });
+            projectiles = projectiles.filter(p => p.active);
+
+            // 5. Spawning
+            if(Math.random() < 0.01) { // Further reduced spawn rate (was 0.015)
+                obstacles.push({ x: Math.random() * (gWidth - 50), y: gHeight*0.4, w: 50, h: 50, active: true });
+            }
+            if(Math.random() < 0.005) {
+                powerups.push({ x: Math.random() * (gWidth - 30), y: gHeight*0.4, r: 15, active: true });
+            }
+
+            // 6. Enemies (Walls)
+            obstacles.forEach(obs => {
+                obs.y += speed;
+                // Scale effect for pseudo 3D
+                let scale = (obs.y / gHeight) * 1.5;
+                let w = obs.w * scale; let h = obs.h * scale;
+                
+                gCtx.fillStyle = 'rgba(255, 42, 109, 0.8)'; gCtx.shadowBlur = 20; gCtx.shadowColor = '#ff2a6d';
+                gCtx.fillRect(obs.x - w/2, obs.y, w, h); gCtx.shadowBlur = 0;
+
+                // Collision Player
+                if(Math.abs(player.x - obs.x) < (20 + w/2) && Math.abs(player.y - obs.y) < (20 + h/2)) {
+                    if(player.shield) {
+                        createExplosion(obs.x, obs.y, '#0066ff');
+                        obs.active = false;
+                    } else {
+                        createExplosion(player.x, player.y, '#ff2a6d', 20);
+                        gameOver();
+                    }
+                }
+
+                // Collision Projectile
+                projectiles.forEach(proj => {
+                    if(proj.active && Math.abs(proj.x - obs.x) < w/2 && Math.abs(proj.y - obs.y) < h/2) {
+                        createExplosion(obs.x, obs.y, '#ffcc00');
+                        obs.active = false;
+                        proj.active = false;
+                        score += 50;
+                        document.getElementById('score-display').innerText = score;
+                    }
+                });
+
+                if(obs.y > gHeight) obs.active = false;
+            });
+            obstacles = obstacles.filter(o => o.active);
+
+            // 7. Powerups
+            powerups.forEach(p => {
+                p.y += speed;
+                gCtx.fillStyle = '#0066ff'; gCtx.shadowBlur = 20; gCtx.shadowColor = '#0066ff';
+                gCtx.beginPath(); gCtx.arc(p.x, p.y, p.r, 0, Math.PI*2); gCtx.fill(); gCtx.shadowBlur = 0;
+                
+                if(Math.abs(player.x - p.x) < 40 && Math.abs(player.y - p.y) < 40) {
+                    player.shield = true;
+                    player.shieldTimer = 800; // Even longer shield duration (was 600)
+                    document.getElementById('shield-status').classList.remove('hidden');
+                    p.active = false;
+                }
+                if(p.y > gHeight) p.active = false;
+            });
+            powerups = powerups.filter(p => p.active);
+
+            // 8. Particles
+            particlesGame.forEach(p => {
+                p.x += p.vx; p.y += p.vy; p.life -= 0.05;
+                gCtx.globalAlpha = Math.max(0, p.life); gCtx.fillStyle = p.color;
+                gCtx.fillRect(p.x, p.y, 3, 3); gCtx.globalAlpha = 1;
+            });
+            particlesGame = particlesGame.filter(p => p.life > 0);
+
+            score++;
+            speed = 3 + (score/2000); // Very slow speed ramp up (was 4 + score/1500)
+            if(score % 10 === 0) document.getElementById('score-display').innerText = score;
+
+            animationId = requestAnimationFrame(animateGame);
+        }
+    </script>
+</body>
+</html>
